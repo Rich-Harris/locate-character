@@ -74,3 +74,12 @@ t.test('locate respects offsetLine: x and offsetColumn: x', () => {
 		character: 13
 	});
 });
+
+t.test('getLocator can be reused after out-of-range searches', () => {
+	const locate = getLocator('ab\ncd');
+
+	assert.equal(locate(99), undefined);
+	assert.deepEqual(locate(3), { line: 1, column: 0, character: 3 });
+	assert.equal(locate(-2), undefined);
+	assert.deepEqual(locate(0), { line: 0, column: 0, character: 0 });
+});
