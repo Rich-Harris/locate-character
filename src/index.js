@@ -40,12 +40,14 @@ export function getLocator(source, options = {}) {
 
 		if (search === -1) return undefined;
 
-		let range = ranges[i];
+		let candidate = i;
+		let range = ranges[candidate];
 
 		const d = search >= range.end ? 1 : -1;
 
 		while (range) {
 			if (rangeContains(range, search)) {
+				i = candidate;
 				return {
 					line: offsetLine + range.line,
 					column: offsetColumn + search - range.start,
@@ -53,8 +55,8 @@ export function getLocator(source, options = {}) {
 				};
 			}
 
-			i += d;
-			range = ranges[i];
+			candidate += d;
+			range = ranges[candidate];
 		}
 	}
 
